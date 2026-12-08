@@ -1,0 +1,1 @@
+import{mkdir,copyFile}from'node:fs/promises';for(const p of ['about','download','privacy','terms']){const d='dist/pages/'+p;await mkdir(d,{recursive:true});await copyFile('dist/index.html',d+'/index.html');}

@@ -1,41 +1,37 @@
 name: Deploy Cilipo Website
-
 on:
   push:
-    branches:
-      - main
-    paths:
-      - "website/**"
-      - ".github/workflows/deploy-website.yml"
+    branches: [main]
+    paths: ['website/**','.github/workflows/deploy-website.yml']
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
-  group: "github-pages"
+  group: github-pages
   cancel-in-progress: true
-
 jobs:
   build:
-    name: Prepare website
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload website folder
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          path: website
-
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - name: Install dependencies
+        working-directory: website
+        run: npm install
+      - name: Build TypeScript and React
+        working-directory: website
+        run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/dist
   deploy:
-    name: Deploy to GitHub Pages
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
