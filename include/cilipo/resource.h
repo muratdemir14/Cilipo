@@ -1,0 +1,4 @@
+#ifndef CILIPO_RESOURCE_H
+#define CILIPO_RESOURCE_H
+#define IDI_CILIPO 101
+#endif

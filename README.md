@@ -2,30 +2,30 @@
 
 **Lightweight Clipboard Manager for Windows 2000–11**
 
-Cilipo is a lightweight, native Windows clipboard-history application. Its goal is to feel at home on every supported Windows version by using the operating system's native controls and visual theme.
+Cilipo is a lightweight native Windows clipboard-history application. It aims to adapt to the host Windows appearance by using native controls and the system theme.
 
-## Goals
+## Features in the current source milestone
 
-- Target Windows 2000 and newer, including Windows XP, Vista, 7, 8/8.1, 10 and 11.
-- Adapt to the host Windows appearance instead of forcing one modern design everywhere.
-- Offer normal, maximized and full-screen window modes.
-- Keep the core application small, fast and usable offline.
-- Provide clipboard history, search, pinned entries and text export as the project develops.
-- Support both portable and installer distributions.
+- Native Win32 window and controls
+- Text clipboard capture using the legacy clipboard viewer chain
+- In-memory text history for the current session
+- Duplicate text suppression
+- Copy selected history item back to the clipboard
+- Clear current history
+- Full-screen toggle with F11 or Alt+Enter; Esc exits full screen
+- Application icon resource sourced from `assets/cilipo.ico`
 
-## Current status
+## Compatibility target
 
-**Early development — not a finished application.**
+Windows 2000 and newer: Windows XP, Vista, 7, 8/8.1, 10 and 11. This is a **target**, not a claim that every version has already been tested. Verify builds on real or virtual installations of each Windows version before release.
 
-The first source milestone is a minimal Win32 application shell. Clipboard history and compatibility are being implemented incrementally. Windows 2000 support must be verified on real Windows 2000 / compatible virtual machines before a release is declared.
+## Current limitations
+
+History is currently memory-only and is cleared when the application exits. Only plain text is captured. Persistence, search, pinning, tray support, export, and installer packages are planned for later milestones.
 
 ## Build
 
-The source uses the Win32 API and is intentionally written without a .NET dependency. See [BUILDING.md](docs/BUILDING.md) for the initial build notes.
-
-## Compatibility policy
-
-Cilipo aims to use APIs available on Windows 2000 wherever possible. Newer visual effects and optional APIs must be detected at runtime and skipped when unavailable. A successful build on a modern Windows machine does not by itself prove Windows 2000 compatibility.
+See [docs/BUILDING.md](docs/BUILDING.md). The project intentionally avoids a .NET runtime dependency. Select and document a compiler capable of producing binaries for the Windows 2000 API baseline before adding automated build jobs.
 
 ## License
 

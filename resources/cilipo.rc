@@ -1,0 +1,2 @@
+#include "../include/cilipo/resource.h"
+IDI_CILIPO ICON "../assets/cilipo.ico"
