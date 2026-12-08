@@ -19,40 +19,48 @@ permissions:
 
 jobs:
   build:
-    name: Build Cilipo (Win32)
-    runs-on: windows-2022
+    name: Build Cilipo (32-bit, Windows 2000+ target)
+    runs-on: ubuntu-22.04
     steps:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Configure MSVC x86 environment
-        uses: ilammy/msvc-dev-cmd@v1
-        with:
-          arch: x86
+      - name: Install 32-bit MinGW-w64 toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-mingw-w64-i686 g++-mingw-w64-i686 binutils-mingw-w64-i686
 
       - name: Create build directory
-        shell: pwsh
-        run: New-Item -ItemType Directory -Force -Path build | Out-Null
+        run: mkdir -p build
 
       - name: Compile application resources
-        shell: cmd
-        run: cd resources && rc /nologo /fo ..\build\cilipo.res cilipo.rc
+        run: |
+          cd resources
+          i686-w64-mingw32-windres cilipo.rc -O coff -o ../build/cilipo.res
 
-      - name: Compile Win32 application
-        shell: cmd
-        run: >-
-          cl /nologo /O2 /MT /W3
-          /DWINVER=0x0500 /D_WIN32_WINNT=0x0500
-          /I include
-          src\main.cpp build\cilipo.res
-          /link /SUBSYSTEM:WINDOWS,4.0 /MACHINE:X86
-          user32.lib gdi32.lib kernel32.lib
-          /OUT:build\Cilipo.exe
+      - name: Compile 32-bit Windows application
+        run: |
+          i686-w64-mingw32-g++ \
+            -std=c++98 -Os -Wall \
+            -DWINVER=0x0500 -D_WIN32_WINNT=0x0500 \
+            -I include \
+            src/main.cpp build/cilipo.res \
+            -o build/Cilipo.exe \
+            -mwindows -static -static-libgcc -static-libstdc++ \
+            -Wl,--major-subsystem-version,5 \
+            -Wl,--minor-subsystem-version,0 \
+            -luser32 -lgdi32 -lkernel32
+
+      - name: Verify executable architecture and subsystem
+        run: |
+          i686-w64-mingw32-objdump -f build/Cilipo.exe
+          i686-w64-mingw32-objdump -p build/Cilipo.exe | grep -E "Subsystem|DLL Name" || true
+          file build/Cilipo.exe
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Cilipo-Win32-experimental
+          name: Cilipo-Win32
           path: build/Cilipo.exe
           if-no-files-found: error
           retention-days: 14
@@ -65,3 +73,4 @@ jobs:
           target_commitish: ${{ github.sha }}
           files: build/Cilipo.exe
           generate_release_notes: true
+          fail_on_unmatched_files: true
