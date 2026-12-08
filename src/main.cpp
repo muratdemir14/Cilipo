@@ -151,6 +151,7 @@ static void TogglePopup(HWND hwnd)
         SetWindowPos(hwnd, HWND_TOPMOST, x, y, width, height,
             SWP_FRAMECHANGED | SWP_SHOWWINDOW);
         g_popupMode = TRUE;
+        SetFocus(hwnd);
         SetStatus(_T("Clipboard history"));
     }
     else
@@ -258,6 +259,7 @@ static void ClearHistory(void)
 static void BeginHotkeyChange(void)
 {
     g_waitingForHotkey = TRUE;
+    if (g_mainWindow) SetFocus(g_mainWindow);
     SetStatus(_T("Press your new shortcut (for example Ctrl+Shift+V)..."));
 }
 
