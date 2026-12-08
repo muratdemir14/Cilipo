@@ -1,0 +1,25 @@
+# Build output
+/build/
+/out/
+/bin/
+/obj/
+*.obj
+*.o
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.pch
+*.res
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.VC.db
+*.VC.VC.opendb
+
+# IDE and OS files
+.DS_Store
+Thumbs.db
+desktop.ini
