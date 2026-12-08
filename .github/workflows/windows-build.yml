@@ -1,0 +1,58 @@
+name: Windows Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build Cilipo (Win32)
+    runs-on: windows-2022
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Configure MSVC x86 environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x86
+
+      - name: Create build directory
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force -Path build | Out-Null
+
+      - name: Compile application resources
+        shell: cmd
+        run: rc /nologo /fo build\\cilipo.res resources\\cilipo.rc
+
+      - name: Compile Win32 application
+        shell: cmd
+        run: >-
+          cl /nologo /O2 /MT /W3
+          /DWINVER=0x0500 /D_WIN32_WINNT=0x0500
+          /I include
+          src\\main.cpp build\\cilipo.res
+          /link /SUBSYSTEM:WINDOWS,5.00 /MACHINE:X86
+          /OUT:build\\Cilipo.exe
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cilipo-Win32-experimental
+          path: build/Cilipo.exe
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/Cilipo.exe
+          generate_release_notes: true
