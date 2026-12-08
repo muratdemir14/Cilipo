@@ -1,30 +1,34 @@
 # Cilipo Website
 
-Bu klasör, Cilipo için bağımsız statik web sitesidir.
+Cilipo'nun GitHub Pages üzerinde yayımlanan statik web sitesi.
 
-## Yapı
+## Klasör yapısı
 
 - `index.html`: Ana sayfa
-- `pages/`: İndirme, hakkında, gizlilik ve kullanım koşulları
+- `pages/about/index.html`: Hakkında — temiz adres: `/pages/about/`
+- `pages/download/index.html`: İndir — temiz adres: `/pages/download/`
+- `pages/privacy/index.html`: Gizlilik — temiz adres: `/pages/privacy/`
+- `pages/terms/index.html`: Kullanım koşulları — temiz adres: `/pages/terms/`
 - `assets/css/`: Stil dosyaları
-- `assets/js/`: Menü ve küçük arayüz davranışları
+- `assets/js/`: Arayüz etkileşimleri
+- `assets/cilipo.ico` ve `favicon.ico`: Site simgesi
+
+## Yayınlama
+
+GitHub Actions, her `main` dalı güncellemesinde `website/` klasörünü GitHub Pages'e dağıtır. GitHub deposunda **Settings → Pages → Build and deployment → Source** seçeneği **GitHub Actions** olmalıdır.
 
 ## Yerel önizleme
 
-`website/index.html` dosyasını tarayıcıda açabilirsiniz. Sunucu kullanmak isterseniz depo kökünden:
+Depo kök dizininden bir statik sunucu başlatıp `website/` klasörünü açabilirsin. Örneğin Python yüklüyse:
 
 ```bash
 python -m http.server 8000
 ```
 
-Ardından `http://localhost:8000/website/` adresini açın.
+Ardından `http://localhost:8000/website/` adresini ziyaret et.
 
-## Yayınlama
+## Yayın öncesi kontrol
 
-Vercel/Netlify projesinde Root Directory değerini `website` yapın. Bu klasör bağımsız statik site olarak tasarlanmıştır. Ana sayfa indirme bağlantısı GitHub Releases'in en son `Cilipo.exe` dosyasını hedefler.
-
-## Kontrol listesi
-
-- Yayınlamadan önce gerçek Release varlığının dosya adını doğrulayın.
-- Gizlilik ve kullanım koşullarını gerçek uygulama davranışıyla eşleştirin.
-- Windows sürümü uyumluluk beyanlarını test sonuçlarına göre güncelleyin.
+- Releases dosya adını ve indirme bağlantısını doğrula.
+- Gizlilik metnini gerçek uygulama davranışıyla uyumlu tut.
+- Windows uyumluluk ifadelerini gerçek test sonuçlarına göre güncelle.
