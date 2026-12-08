@@ -44,11 +44,11 @@ function Inner({kind}:{kind:keyof typeof data}) {
                   <h2>Cilipo v1.0.0</h2>
                   <p>Windows için 32-bit masaüstü uygulaması.</p>
                   <div className="download-meta"><span>WINDOWS</span><span>X86 · 32-BIT</span><span>ÜCRETSİZ</span></div>
-                  <a className="button button-main" href="https://github.com/muratdemir14/Cilipo/releases/latest/download/Cilipo.exe">Cilipo.exe indir ↓</a>
+                  <a className="button button-main github-link" data-github-title="Cilipo indiriliyor" data-github-desc="En son kararlı Cilipo sürümünün 32-bit Windows kurulum dosyası hazırlanıyor." href="https://github.com/muratdemir14/Cilipo/releases/latest/download/Cilipo.exe">Cilipo.exe indir ↓</a>
                 </div>
                 <h2>Uyumluluk</h2>
                 <p>Windows 2000 ve XP dahil eski sürümlerde çalışma durumu ayrıca test edilmelidir.</p>
-                <a href="https://github.com/muratdemir14/Cilipo/releases">Tüm sürümleri görüntüle ↗</a>
+                <a className="github-link" data-github-title="Tüm Cilipo sürümleri" data-github-desc="Yayınlanan sürümleri, sürüm notlarını ve geçmiş indirme dosyalarını görüntüle." href="https://github.com/muratdemir14/Cilipo/releases">Tüm sürümleri görüntüle ↗</a>
               </>
             ) : kind === 'privacy' ? (
               <>
