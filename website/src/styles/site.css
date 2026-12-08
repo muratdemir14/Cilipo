@@ -15,3 +15,26 @@
 @keyframes hover-panel-in{from{opacity:0;transform:perspective(900px) rotateX(-18deg) translateY(-12px) scale(.92);filter:blur(8px)}to{opacity:1;transform:perspective(900px) rotateX(0) translateY(0) scale(1);filter:blur(0)}}
 @media(hover:none){.feature-hover-panel{display:none}.feature-card{cursor:default}}
 @media(prefers-reduced-motion:reduce){.feature-hover-panel{animation:none}}
+
+/* Cinematic page-opening sequence */
+body:after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,#142b48 0%,#080e18 68%);animation:cilipo-page-curtain 1.05s cubic-bezier(.76,0,.24,1) .08s both}
+.topline{animation:cilipo-topline-in .65s cubic-bezier(.16,1,.3,1) .38s both}
+.site-header{animation:cilipo-header-in .8s cubic-bezier(.16,1,.3,1) .42s both}
+.hero-copy>*{opacity:0;animation:cilipo-copy-in .78s cubic-bezier(.16,1,.3,1) both}
+.hero-copy>*:nth-child(1){animation-delay:.48s}
+.hero-copy>*:nth-child(2){animation-delay:.57s}
+.hero-copy>*:nth-child(3){animation-delay:.67s}
+.hero-copy>*:nth-child(4){animation-delay:.77s}
+.hero-copy>*:nth-child(5){animation-delay:.87s}
+.hero-stage{opacity:0;transform-origin:center;animation:cilipo-stage-in 1.15s cubic-bezier(.16,1,.3,1) .55s both}
+.hero-bottom,.section-heading,.feature-grid,.experience-layout,.compat-section,.faq-layout,.closing-content{animation:cilipo-section-in .9s cubic-bezier(.16,1,.3,1) .82s both}
+.inner-page{animation:cilipo-inner-in .9s cubic-bezier(.16,1,.3,1) .12s both}
+.footer{animation:cilipo-section-in .8s cubic-bezier(.16,1,.3,1) .55s both}
+@keyframes cilipo-page-curtain{0%{opacity:1;visibility:visible}72%{opacity:.82}100%{opacity:0;visibility:hidden}}
+@keyframes cilipo-topline-in{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cilipo-header-in{from{opacity:0;transform:translateY(-24px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes cilipo-copy-in{from{opacity:0;transform:translateY(28px);filter:blur(7px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes cilipo-stage-in{0%{opacity:0;transform:perspective(1100px) translate3d(50px,28px,-90px) rotateY(-12deg) scale(.88);filter:blur(12px)}70%{opacity:1;filter:blur(0)}100%{opacity:1;transform:perspective(1100px) translate3d(0,0,0) rotateY(0) scale(1);filter:blur(0)}}
+@keyframes cilipo-section-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cilipo-inner-in{from{opacity:0;transform:translateY(24px) scale(.985);filter:blur(8px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){body:after{display:none}.topline,.site-header,.hero-copy>*,.hero-stage,.hero-bottom,.section-heading,.feature-grid,.experience-layout,.compat-section,.faq-layout,.closing-content,.inner-page,.footer{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
