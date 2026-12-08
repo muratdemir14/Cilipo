@@ -8,7 +8,7 @@ Cilipo is a lightweight native Windows clipboard-history application. It aims to
 
 - Native Win32 window and controls
 - Text clipboard capture using the legacy clipboard viewer chain
-- In-memory text history for the current session
+- Persistent local text history (survives app exits and Windows restarts)
 - Duplicate text suppression
 - Copy selected history item back to the clipboard
 - Clear current history
@@ -21,7 +21,7 @@ Windows 2000 and newer: Windows XP, Vista, 7, 8/8.1, 10 and 11. This is a **targ
 
 ## Current limitations
 
-History is currently memory-only and is cleared when the application exits. Only plain text is captured. Persistence, search, pinning, tray support, export, and installer packages are planned for later milestones.
+Only plain text is captured. History is stored locally in the current Windows user profile under `%APPDATA%\\Cilipo\\history.dat`; it is restored on launch and is not uploaded. Search, pinning, tray support, export, and installer packages are planned for later milestones.
 
 ## Build
 

@@ -15,6 +15,72 @@ static HWND g_nextViewer = NULL;
 static WINDOWPLACEMENT g_previousPlacement;
 static DWORD g_previousStyle = 0;
 static BOOL g_fullscreen = FALSE;
+static TCHAR g_historyPath[MAX_PATH];
+
+static BOOL InitializeHistoryPath(void)
+{
+    TCHAR appData[MAX_PATH];
+    DWORD length = GetEnvironmentVariable(_T("APPDATA"), appData, MAX_PATH);
+    if (length == 0 || length >= MAX_PATH) return FALSE;
+    if (_sntprintf(g_historyPath, MAX_PATH, _T("%s\\Cilipo"), appData) < 0) return FALSE;
+    CreateDirectory(g_historyPath, NULL);
+    if (_sntprintf(g_historyPath, MAX_PATH, _T("%s\\Cilipo\\history.dat"), appData) < 0) return FALSE;
+    return TRUE;
+}
+
+/* Each record is a character count followed by TCHAR data. */
+static BOOL SaveHistoryEntry(LPCTSTR text)
+{
+    HANDLE file;
+    DWORD length = (DWORD)_tcslen(text);
+    DWORD written;
+    BOOL ok;
+    if (!g_historyPath[0]) return FALSE;
+    file = CreateFile(g_historyPath, FILE_APPEND_DATA, FILE_SHARE_READ, NULL,
+        OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+    if (file == INVALID_HANDLE_VALUE) return FALSE;
+    ok = WriteFile(file, &length, sizeof(length), &written, NULL) &&
+         written == sizeof(length);
+    if (ok)
+    {
+        DWORD bytes = length * sizeof(TCHAR);
+        ok = WriteFile(file, text, bytes, &written, NULL) && written == bytes;
+    }
+    CloseHandle(file);
+    return ok;
+}
+
+static void LoadHistory(void)
+{
+    HANDLE file;
+    DWORD length, readBytes;
+    TCHAR buffer[32768];
+    if (!g_list || !g_historyPath[0]) return;
+    file = CreateFile(g_historyPath, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE,
+        NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+    if (file == INVALID_HANDLE_VALUE) return;
+    while (ReadFile(file, &length, sizeof(length), &readBytes, NULL) &&
+           readBytes == sizeof(length))
+    {
+        DWORD bytes;
+        if (length == 0 || length > 32767) break;
+        bytes = length * sizeof(TCHAR);
+        if (!ReadFile(file, buffer, bytes, &readBytes, NULL) || readBytes != bytes) break;
+        buffer[length] = 0;
+        SendMessage(g_list, LB_ADDSTRING, 0, (LPARAM)buffer);
+    }
+    CloseHandle(file);
+}
+
+static void DeleteSavedHistory(void)
+{
+    HANDLE file;
+    if (!g_historyPath[0]) return;
+    file = CreateFile(g_historyPath, GENERIC_WRITE, FILE_SHARE_READ, NULL,
+        CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+    if (file != INVALID_HANDLE_VALUE) CloseHandle(file);
+}
+
 
 static void SetStatus(LPCTSTR message)
 {
