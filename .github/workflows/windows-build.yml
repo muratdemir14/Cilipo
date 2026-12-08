@@ -30,7 +30,7 @@ jobs:
 
       - name: Compile application resources
         shell: cmd
-        run: rc /nologo /fo build\\cilipo.res resources\\cilipo.rc
+        run: cd resources && rc /nologo /fo ..\build\cilipo.res cilipo.rc
 
       - name: Compile Win32 application
         shell: cmd
@@ -38,9 +38,9 @@ jobs:
           cl /nologo /O2 /MT /W3
           /DWINVER=0x0500 /D_WIN32_WINNT=0x0500
           /I include
-          src\\main.cpp build\\cilipo.res
+          src\main.cpp build\cilipo.res
           /link /SUBSYSTEM:WINDOWS,5.00 /MACHINE:X86
-          /OUT:build\\Cilipo.exe
+          /OUT:build\Cilipo.exe
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
