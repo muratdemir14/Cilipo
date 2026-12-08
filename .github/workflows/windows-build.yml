@@ -39,7 +39,8 @@ jobs:
           /DWINVER=0x0500 /D_WIN32_WINNT=0x0500
           /I include
           src\main.cpp build\cilipo.res
-          /link /SUBSYSTEM:WINDOWS,5.00 /MACHINE:X86
+          /link /SUBSYSTEM:WINDOWS,4.0 /MACHINE:X86
+          user32.lib gdi32.lib kernel32.lib
           /OUT:build\Cilipo.exe
 
       - name: Upload build artifact
